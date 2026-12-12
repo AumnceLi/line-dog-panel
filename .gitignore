@@ -5,9 +5,6 @@
 *.log
 .storage/
 
-# 大文件（表情包 318 个 GIF，另存网盘）
-dog2/
-dog/
 
 # 系统垃圾
 __pycache__/
