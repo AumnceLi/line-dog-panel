@@ -1,0 +1,102 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+  extra_module_url:
+    - /local/weather-bg.js?v=20
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+recorder:
+  purge_keep_days: 7
+  commit_interval: 30
+
+
+template:
+  - trigger:
+      - trigger: time_pattern
+        minutes: "/2"
+      - trigger: homeassistant
+        event: start
+    action:
+      - action: calendar.get_events
+        target:
+          entity_id: calendar.personal
+        data:
+          start_date_time: "{{ now().isoformat() }}"
+          end_date_time: "{{ (now() + timedelta(days=180)).isoformat() }}"
+        response_variable: cal_events
+    sensor:
+      - name: Calendar Events
+        unique_id: calendar_events_list
+        state: "{{ cal_events['calendar.personal'].events | count }}"
+        attributes:
+          events: "{{ cal_events['calendar.personal'].events }}"
+
+  - trigger:
+      - trigger: time_pattern
+        minutes: "/10"
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id: weather.home
+    action:
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.home
+        data:
+          type: hourly
+        response_variable: hourly
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.home
+        data:
+          type: daily
+        response_variable: daily
+    sensor:
+      - name: Weather Forecast
+        unique_id: weather_forecast_data
+        state: "{{ hourly['weather.home'].forecast | length }}"
+        attributes:
+          hourly: "{{ hourly['weather.home'].forecast }}"
+          daily: "{{ daily['weather.home'].forecast }}"
+
+rest:
+  - resource: http://127.0.0.1:8090/api/stats
+    scan_interval: 30
+    sensor:
+      - name: Pi CPU
+        unique_id: pi_cpu_pct
+        value_template: "{{ value_json.cpu.pct if value_json.cpu.pct is not none else 0 }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+      - name: Pi Memory
+        unique_id: pi_mem_pct
+        value_template: "{{ value_json.mem.pct }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+      - name: Pi Temperature
+        unique_id: pi_temp_c
+        value_template: "{{ value_json.temp_c }}"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+      - name: Pi GPU
+        unique_id: pi_gpu_mhz
+        value_template: "{{ value_json.gpu_mhz }}"
+        unit_of_measurement: "MHz"
+        state_class: measurement
+      - name: Pi Disk
+        unique_id: pi_disk_pct
+        value_template: "{{ value_json.disk.pct }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+      - name: Pi Load
+        unique_id: pi_load
+        value_template: "{{ value_json.cpu.load }}"
+        state_class: measurement

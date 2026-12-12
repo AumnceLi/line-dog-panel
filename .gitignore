@@ -1,0 +1,15 @@
+# HA 运行数据（不要进仓库）
+*.db
+*.db-shm
+*.db-wal
+*.log
+.storage/
+
+# 大文件（表情包 318 个 GIF，另存网盘）
+dog2/
+dog/
+
+# 系统垃圾
+__pycache__/
+*.pyc
+.DS_Store

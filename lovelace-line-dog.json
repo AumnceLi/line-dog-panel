@@ -1,0 +1,939 @@
+{
+  "title": "线条小狗",
+  "views": [
+    {
+      "title": "首页",
+      "path": "home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "clock",
+                  "clock_size": "medium",
+                  "date_format": "long",
+                  "card_mod": {
+                    "style": "ha-card { height: 188px !important; width: 100% !important; box-sizing: border-box; }\nha-card { }\nha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 8px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n"
+                  }
+                },
+                {
+                  "type": "markdown",
+                  "content": "🌅 {% set t = state_attr('sun.sun','next_rising') %}{{ t | as_timestamp | timestamp_custom('%H:%M') if t else '--:--' }}\n🌇 {% set t = state_attr('sun.sun','next_setting') %}{{ t | as_timestamp | timestamp_custom('%H:%M') if t else '--:--' }}\n🗓 {{ now().isocalendar()[1] }} 周 · {{ ((now().timetuple().tm_yday / 365 * 100) | round(0) | int) }}%\n🎉 {% set hs = [('2027-01-01','元旦'),('2027-02-05','春节'),('2027-04-03','清明'),('2027-05-01','劳动节'),('2027-06-09','端午'),('2027-09-15','中秋'),('2027-10-01','国庆')] %}{% set ns = namespace(name='', days=9999) %}{% for d, n in hs %}{% set dd = ((as_timestamp(d) - as_timestamp(now())) / 86400) | round(0) | int %}{% if dd >= 0 and dd < ns.days %}{% set ns.name = n %}{% set ns.days = dd %}{% endif %}{% endfor %}{{ ns.name }} {{ ns.days }}天",
+                  "card_mod": {
+                    "style": "ha-card {\n  height: 188px !important; width: 100% !important; box-sizing: border-box;\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 6px 6px !important;\n  overflow: hidden !important;\n  display: flex; align-items: center; justify-content: center;\n}\nha-markdown {\n  font-size: 22px !important;\n  line-height: 1.34 !important;\n  text-align: center;\n  font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important;\n}\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:local-weather",
+              "show_current": true,
+              "show_forecast": true,
+              "forecast_type": "daily",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 10px 16px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n"
+              },
+              "height": 250
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "米家",
+                  "icon": "mdi:home-automation",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/line-dog/mijia"
+                  },
+                  "card_mod": {
+                    "style": "ha-card { height: 98px !important; width: 100% !important; box-sizing: border-box; }\nha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 8px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\nha-card { min-height: 98px; }\n"
+                  },
+                  "icon_color": "#2B2B2B"
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "网络",
+                  "icon": "mdi:router-network",
+                  "tap_action": {
+                    "action": "navigate",
+                    "navigation_path": "/line-dog/net"
+                  },
+                  "card_mod": {
+                    "style": "ha-card { height: 98px !important; width: 100% !important; box-sizing: border-box; }\nha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 8px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\nha-card { min-height: 98px; }\n"
+                  },
+                  "icon_color": "#2B2B2B"
+                },
+                {
+                  "type": "custom:pi-live",
+                  "compact": true,
+                  "height": 98,
+                  "interval": 5,
+                  "card_mod": {
+                    "style": "ha-card { height: 98px !important; width: 100% !important; box-sizing: border-box; }\nha-card { }\n"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:cartoon-calendar",
+              "entity": "calendar.personal",
+              "card_mod": {
+                "style": ":host { height: 352px !important; }\n"
+              },
+              "height": 352
+            },
+            {
+              "type": "custom:next-events",
+              "title": "临近事件",
+              "rows": 3,
+              "font_size": 20,
+              "height": 192,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "专注",
+      "path": "home2",
+      "icon": "mdi:timer-sand",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:pomodoro-card",
+              "focus": 25,
+              "short": 5,
+              "long": 15,
+              "height": 552,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:daily-dog",
+              "height": 552,
+              "title": "",
+              "img_scale": 0.52,
+              "quote_size": 40,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "米家",
+      "path": "mijia",
+      "icon": "mdi:home-automation",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "## 🛏️ 卧室",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n   background: none !important; border: none !important; box-shadow: none !important; padding: 0 0 0 6px !important; }\nha-markdown { font-size: 22px !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:mushroom-climate-card",
+              "entity": "climate.nbsxh_cn_658624971_dzsnt8",
+              "name": "水暖毯",
+              "show_temperature_control": true,
+              "icon": "mdi:bed",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 10px 14px !important;\n  min-height: 104px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+              }
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.chuangmi_cn_66112730_m1_on_p_2_1",
+                  "name": "床头灯",
+                  "icon": "mdi:lamp",
+                  "icon_color": "amber",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFB7C5 !important;\n  padding: 10px 14px !important;\n  min-height: 104px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.chuangmi_cn_66112730_m1_temperature_p_2_2') }}",
+                  "secondary": "床头温度 °C",
+                  "icon": "mdi:information-outline",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 10px 14px !important;\n  min-height: 104px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card { padding: 6px 10px !important; min-height: 92px; }\nha-card .primary { font-size: 15px !important; white-space: nowrap; }\nha-card .secondary { font-size: 10.5px !important; }ha-card {\n  --ha-font-size-xs: 10.5px;\n  --ha-font-size-s: 12px;\n  --ha-font-size-m: 13px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 15px !important; }\nha-card .secondary { font-size: 10.5px !important; }\nha-card {\n  --ha-font-size-xs: 10.5px;\n  --ha-font-size-s: 12px;\n  --ha-font-size-m: 13px;\n}\nha-card .primary { font-size: 15px !important; white-space: nowrap; }\nha-card .secondary { font-size: 10.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:mini-graph-card",
+              "name": "床头温度 · 24h",
+              "icon": "mdi:thermometer",
+              "entities": [
+                {
+                  "entity": "sensor.chuangmi_cn_66112730_m1_temperature_p_2_2"
+                }
+              ],
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "line_width": 3,
+              "line_color": "#E8739A",
+              "show": {
+                "labels": false,
+                "state": true,
+                "fill": "fade",
+                "icon": true
+              },
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 6px 14px 0 !important;\n  overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .header { padding: 0 !important; }\n"
+              },
+              "height": 110
+            },
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "返回主界面",
+              "icon": "mdi:paw",
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/line-dog/home"
+              },
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 10px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card { min-height: 57px; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "## 🖥️ 办公区",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n   background: none !important; border: none !important; box-shadow: none !important; padding: 0 0 0 6px !important; }\nha-markdown { font-size: 22px !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:mushroom-light-card",
+              "entity": "light.yeelink_cn_875987159_lamp22_s_2",
+              "name": "显示器挂灯",
+              "show_brightness_control": true,
+              "use_light_color": false,
+              "icon": "mdi:desk-lamp",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 10px 14px !important;\n  min-height: 120px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+              }
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "custom:mushroom-entity-card",
+                  "entity": "switch.yzjkj_cn_2047328373_yzjkj_on_p_2_1",
+                  "name": "4080 插座",
+                  "icon": "mdi:power-socket-cn",
+                  "icon_color": "amber",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #DCFCE7 !important;\n  padding: 10px 14px !important;\n  min-height: 104px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card {\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 19px !important; }\nha-card .secondary { font-size: 14.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.yzjkj_cn_2047328373_yzjkj_window_mode_p_3_1') }}",
+                  "secondary": "电脑状态",
+                  "icon": "mdi:information-outline",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 10px 14px !important;\n  min-height: 104px;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card { padding: 6px 10px !important; min-height: 92px; }\nha-card .primary { font-size: 15px !important; white-space: nowrap; }\nha-card .secondary { font-size: 10.5px !important; }ha-card {\n  --ha-font-size-xs: 10.5px;\n  --ha-font-size-s: 12px;\n  --ha-font-size-m: 13px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card .primary { font-size: 15px !important; }\nha-card .secondary { font-size: 10.5px !important; }\nha-card {\n  --ha-font-size-xs: 10.5px;\n  --ha-font-size-s: 12px;\n  --ha-font-size-m: 13px;\n}\nha-card .primary { font-size: 15px !important; white-space: nowrap; }\nha-card .secondary { font-size: 10.5px !important; }\n/* 触控区放大 */\nha-icon-button { --mdc-icon-button-size: 52px !important; width: 52px !important; height: 52px !important; }\nha-switch { transform: scale(1.25); transform-origin: center; }\n.controls { gap: 6px !important; }\n\n"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": ""
+              }
+            },
+            {
+              "type": "horizontal-stack",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.xiaomi_cn_867930716_rd18_download_speed_p_2_1') }}",
+                  "secondary": "下载 KB/s",
+                  "icon": "",
+                  "entity": "sensor.xiaomi_cn_867930716_rd18_download_speed_p_2_1",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #B8E6B8 !important;\n  padding: 8px 6px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 16px !important; }\nha-card .secondary { font-size: 11px !important; white-space: nowrap; }\nha-card { min-height: 92px; }\n\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.xiaomi_cn_867930716_rd18_upload_speed_p_2_2') }}",
+                  "secondary": "上传 KB/s",
+                  "icon": "",
+                  "entity": "sensor.xiaomi_cn_867930716_rd18_upload_speed_p_2_2",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 8px 6px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 16px !important; }\nha-card .secondary { font-size: 11px !important; white-space: nowrap; }\nha-card { min-height: 92px; }\n\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "{{ states('sensor.xiaomi_cn_867930716_rd18_connected_device_number_p_2_3') }}",
+                  "secondary": "在线设备",
+                  "icon": "",
+                  "entity": "sensor.xiaomi_cn_867930716_rd18_connected_device_number_p_2_3",
+                  "card_mod": {
+                    "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFB7C5 !important;\n  padding: 8px 6px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 16px !important; }\nha-card .secondary { font-size: 11px !important; white-space: nowrap; }\nha-card { min-height: 92px; }\n\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:mini-graph-card",
+              "name": "网速 · 24h",
+              "icon": "mdi:swap-vertical",
+              "entities": [
+                {
+                  "entity": "sensor.xiaomi_cn_867930716_rd18_download_speed_p_2_1",
+                  "name": "下载"
+                },
+                {
+                  "entity": "sensor.xiaomi_cn_867930716_rd18_upload_speed_p_2_2",
+                  "name": "上传"
+                }
+              ],
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "line_width": 2,
+              "show": {
+                "labels": false,
+                "legend": false,
+                "state": true,
+                "icon": true,
+                "fill": "fade"
+              },
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 6px 14px 0 !important;\n  overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .header { padding: 0 !important; }\n"
+              },
+              "height": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "天气",
+      "path": "weather",
+      "icon": "mdi:weather-partly-cloudy",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:local-weather",
+              "mode": "full",
+              "height": 464,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "☁️ 天气",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:local-weather",
+              "mode": "days",
+              "height": 464,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "🕐 时钟",
+      "path": "clock",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "# {{ now().strftime('%H:%M') }}\n\n{{ now().strftime('%Y年%m月%d日') }} · {{ '一二三四五六日'[now().weekday()] }}曜\n\n第 {{ now().isocalendar()[1] }} 周 · 今年第 {{ now().timetuple().tm_yday }} 天\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFB7C5 !important;\n  padding: 6px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n  height: 464px !important;\n  overflow: hidden;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\nha-markdown { font-size: 19px !important; line-height: 1.5 !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 0 4px 0 !important; }\nha-markdown h4 { font-size: 19px !important; margin: 2px 0 2px 0 !important; }\nha-markdown ul { margin: 0 !important; padding-left: 18px !important; }\nha-markdown li { margin: 0 !important; }\nha-markdown p { margin: 1px 0 !important; }\nha-markdown h1 { font-size: 76px !important; margin: 2px 0 6px 0 !important;\n  line-height: 1.05 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 🕐 时钟",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:flip-countdown",
+              "height": 228,
+              "title": "元旦",
+              "date": "2027-01-01",
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "### 进度\n\n**本周** {{ ((now().weekday() * 24 + now().hour) / 168 * 100) | round(0) | int }}% · **今年** {{ (now().timetuple().tm_yday / 365 * 100) | round(0) | int }}%\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #B8E6B8 !important;\n  padding: 8px 14px !important;\n  height: 228px !important; overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-markdown { font-size: 19px !important; line-height: 1.6 !important; }\nha-markdown h3 { font-size: 20px !important; margin: 0 0 6px 0 !important; }\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "🌞 今日",
+      "path": "today",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:sun-arc",
+              "height": 464,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 🌞 今日",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "### 太阳\n\n{% set cn = {'sunny':'晴','clear-night':'晴','cloudy':'阴','partlycloudy':'多云','rainy':'小雨','pouring':'大雨','snowy':'雪','snowy-rainy':'雨夹雪','fog':'雾','windy':'大风','windy-variant':'大风','lightning':'雷阵雨','lightning-rainy':'雷雨','hail':'冰雹','exceptional':'异常','clear':'晴'} %}\n高度角 **{{ state_attr('sun.sun','elevation') | round(1) }}°**\n\n方位角 **{{ state_attr('sun.sun','azimuth') | round(0) | int }}°**\n\n天气 **{{ cn.get(states('weather.home'), states('weather.home')) }}**\n\n气温 **{{ state_attr('weather.home','temperature') }}°C**\n\n风速 **{{ state_attr('weather.home','wind_speed') }} km/h**\n\n### 进度\n\n**本周** {{ ((now().weekday() * 24 + now().hour) / 168 * 100) | round(0) | int }}%\n· **今年** {{ (now().timetuple().tm_yday / 365 * 100) | round(0) | int }}%\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 6px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n  height: 464px !important;\n  overflow: hidden;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\nha-markdown { font-size: 19px !important; line-height: 1.5 !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 0 4px 0 !important; }\nha-markdown h4 { font-size: 19px !important; margin: 2px 0 2px 0 !important; }\nha-markdown ul { margin: 0 !important; padding-left: 18px !important; }\nha-markdown li { margin: 0 !important; }\nha-markdown p { margin: 1px 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "🗓 日历",
+      "path": "calendar",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "### 本月日程\n\n{% set evs = state_attr('sensor.calendar_events','events') or [] %}\n{% set ym = now().strftime('%Y-%m') %}\n{% set ns = namespace(n=0) %}\n{% for e in evs %}\n{% if e.start[:7] == ym %}\n- **{{ e.start[8:10] | int }} 日** · {{ e.summary }}\n{% set ns.n = ns.n + 1 %}\n{% endif %}\n{% endfor %}\n{% if ns.n == 0 %}\n- 本月没有安排 🐶\n{% endif %}\n\n### 下个假期\n\n{% set evs2 = state_attr('sensor.calendar_events','events') or [] %}\n{% set today = now().date() %}\n{% for e in evs2 %}\n{% set d = as_datetime(e.start).date() %}\n{% if d >= today %}\n- **{{ e.summary }}** · {{ d.month }}月{{ d.day }}日 · {{ (d - today).days }} 天\n{% endif %}\n{% endfor %}\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFB7C5 !important;\n  padding: 6px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n  height: 464px !important;\n  overflow: hidden;\n}\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\nha-markdown { font-size: 19px !important; line-height: 1.5 !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 0 4px 0 !important; }\nha-markdown h4 { font-size: 19px !important; margin: 2px 0 2px 0 !important; }\nha-markdown ul { margin: 0 !important; padding-left: 18px !important; }\nha-markdown li { margin: 0 !important; }\nha-markdown p { margin: 1px 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 🗓 日历",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:cartoon-calendar",
+              "height": 464,
+              "card_mod": {
+                "style": ":host { height: 464px !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "📋 日程",
+      "path": "events",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:event-list",
+              "limit": 9,
+              "height": 464,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 📋 日程",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:daily-dog",
+              "height": 300,
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "### 进度\n\n**本周** {{ ((now().weekday() * 24 + now().hour) / 168 * 100) | round(0) | int }}% · **今年** {{ (now().timetuple().tm_yday / 365 * 100) | round(0) | int }}%\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #B8E6B8 !important;\n  padding: 6px 16px !important;\n  height: 156px !important; overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-markdown { font-size: 19px !important; line-height: 1.5 !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 0 6px 0 !important; }\nha-markdown p { margin: 2px 0 !important; }\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "📊 性能",
+      "path": "perf",
+      "icon": "mdi:home",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:mini-graph-card",
+              "name": "温度",
+              "icon": "mdi:thermometer",
+              "entities": [
+                {
+                  "entity": "sensor.pi_temperature",
+                  "name": "温度"
+                }
+              ],
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "line_width": 3,
+              "line_color": "#FF8A65",
+              "height": 90,
+              "show": {
+                "labels": false,
+                "state": true,
+                "fill": "fade",
+                "icon": true
+              },
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FF8A65 !important;\n  padding: 6px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card { min-height: 228px; }\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:mini-graph-card",
+              "name": "CPU",
+              "icon": "mdi:cpu-64-bit",
+              "entities": [
+                {
+                  "entity": "sensor.pi_cpu",
+                  "name": "CPU"
+                }
+              ],
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "line_width": 3,
+              "line_color": "#64B5F6",
+              "height": 90,
+              "show": {
+                "labels": false,
+                "state": true,
+                "fill": "fade",
+                "icon": true
+              },
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #64B5F6 !important;\n  padding: 6px 14px !important;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-family-heading: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n  --ha-font-size-xs: 14px;\n  --ha-font-size-s: 17px;\n  --ha-font-size-m: 19px;\n  --ha-font-size-l: 22px;\n  --ha-font-size-xl: 28px;\n}\nha-card { min-height: 228px; }\nha-card * { font-family: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif !important; }\nha-card .primary { font-size: 20px !important; }\nha-card .secondary { font-size: 15px !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 📊 性能",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:bar-card",
+              "title": "实时占用",
+              "entities": [
+                {
+                  "entity": "sensor.pi_cpu",
+                  "name": "CPU",
+                  "unit_of_measurement": "%",
+                  "max": 100,
+                  "severity": [
+                    {
+                      "from": 0,
+                      "color": "#B8E6B8"
+                    },
+                    {
+                      "from": 50,
+                      "color": "#FFD66B"
+                    },
+                    {
+                      "from": 80,
+                      "color": "#FF8A65"
+                    }
+                  ]
+                },
+                {
+                  "entity": "sensor.pi_memory",
+                  "name": "内存",
+                  "unit_of_measurement": "%",
+                  "max": 100,
+                  "severity": [
+                    {
+                      "from": 0,
+                      "color": "#A8D8EA"
+                    },
+                    {
+                      "from": 70,
+                      "color": "#FFD66B"
+                    },
+                    {
+                      "from": 88,
+                      "color": "#FF8A65"
+                    }
+                  ]
+                },
+                {
+                  "entity": "sensor.pi_disk",
+                  "name": "磁盘",
+                  "unit_of_measurement": "%",
+                  "max": 100,
+                  "severity": [
+                    {
+                      "from": 0,
+                      "color": "#FFB7C5"
+                    },
+                    {
+                      "from": 70,
+                      "color": "#FFD66B"
+                    },
+                    {
+                      "from": 88,
+                      "color": "#FF8A65"
+                    }
+                  ]
+                },
+                {
+                  "entity": "sensor.pi_temperature",
+                  "name": "温度",
+                  "unit_of_measurement": "°C",
+                  "min": 30,
+                  "max": 90,
+                  "severity": [
+                    {
+                      "from": 0,
+                      "color": "#B8E6B8"
+                    },
+                    {
+                      "from": 65,
+                      "color": "#FFD66B"
+                    },
+                    {
+                      "from": 78,
+                      "color": "#FF8A65"
+                    }
+                  ]
+                },
+                {
+                  "entity": "sensor.pi_gpu",
+                  "name": "GPU",
+                  "unit_of_measurement": "MHz",
+                  "min": 0,
+                  "max": 600,
+                  "color": "#B39DDB"
+                },
+                {
+                  "entity": "sensor.pi_load",
+                  "name": "负载",
+                  "min": 0,
+                  "max": 4,
+                  "color": "#FFB7C5"
+                }
+              ],
+              "bar_style": "{\"border-radius\":\"12px\"}",
+              "icon_style": "{\"display\":\"none\",\"width\":\"0px\"}",
+              "name_style": "{\"font-size\":\"17px\"}",
+              "value_style": "{\"font-size\":\"19px\"}",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #64B5F6 !important;\n  padding: 8px 14px !important;\n  height: 464px !important; overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              },
+              "positions": {
+                "icon": "off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "网络",
+      "path": "net",
+      "icon": "mdi:wifi",
+      "type": "sections",
+      "max_columns": 2,
+      "background": "transparent",
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### ← 返回首页",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #FFD66B !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "custom:pi-net",
+              "height": 464,
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "### 🌐 网络",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #A8D8EA !important;\n  padding: 0 14px !important;\n  height: 80px !important; overflow: hidden;\n  display: flex; align-items: center;\n}\nha-markdown { font-size: 21px !important; }\nha-markdown h3 { font-size: 21px !important; margin: 0 !important; }\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            },
+            {
+              "type": "markdown",
+              "content": "### 说明\n\n- 这些操作直接在面板里执行，不跳转网页\n- 「重启网络服务」会短暂断网，约 10 秒恢复\n- 「重启树莓派」需要约 1 分钟\n- 接口仅本机可访问（127.0.0.1:8090）\n",
+              "card_mod": {
+                "style": "ha-card {\n  -webkit-mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  mask-image: radial-gradient(125% 130% at 50% 50%, #000 62%, transparent 100%);\n  \n  background: rgba(255,253,248,0.20) !important;\n  backdrop-filter: blur(18px) saturate(1.2);\n  -webkit-backdrop-filter: blur(18px) saturate(1.2);\n  border: 3px solid rgba(43,43,43,0.30) !important;\n  border-radius: 30px !important;\n  box-shadow: 8px 8px 0 #B8E6B8 !important;\n  padding: 10px 16px !important;\n  height: 464px !important; overflow: hidden;\n  --ha-font-family-body: \"ZCOOL KuaiLe\", \"Noto Sans SC\", sans-serif;\n}\nha-markdown { font-size: 17px !important; line-height: 1.6 !important; }\nha-markdown h3 { font-size: 20px !important; margin: 0 0 6px 0 !important; }\nha-markdown ul { margin: 0 !important; padding-left: 18px !important; }\nha-markdown li { margin: 0 !important; }\n\n"
+              },
+              "grid_options": {
+                "columns": "full"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "web_url": [
+    "http://127.0.0.1:8123/line-dog/home?theme=line_dog&kiosk"
+  ],
+  "web_theme": "light",
+  "web_zoom": 1.0,
+  "web_widget": true,
+  "web_pager": true
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=TouchKio kiosk
+After=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/bin/wait-ha.sh
+ExecStartPre=/bin/sleep 2
+ExecStart=/usr/bin/touchkio --lang=zh-CN --remote-debugging-port=9222
+Restart=always
+RestartSec=8
+Environment=DISPLAY=:0
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=LANG=zh_CN.UTF-8
+Environment=LC_ALL=zh_CN.UTF-8
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+- id: weather_self_heal
+  alias: 天气实体自动恢复
+  description: 天气实体不可用超过 2 分钟时，自动重载 Open-Meteo 集成
+  trigger:
+    - platform: state
+      entity_id: weather.home
+      to: "unavailable"
+      for: "00:02:00"
+  action:
+    - service: homeassistant.reload_config_entry
+      target:
+        entity_id: weather.home
+  mode: single

@@ -1,0 +1,11 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+*/5 * * * * /home/aumnce/bin/mem-guard.sh >/dev/null 2>&1
+*/5 * * * * /home/aumnce/bin/kiosk-size-guard.sh >/dev/null 2>&1
+*/5 * * * * /home/aumnce/bin/dog-position-log.sh >/dev/null 2>&1
+* * * * * /home/aumnce/bin/net-watch.sh >/dev/null 2>&1
+* * * * * /home/aumnce/bin/gui-guard.sh
+0 9 * * 1 /home/aumnce/bin/hitokoto-refresh.sh >/dev/null 2>&1
+10 8 * * * /home/aumnce/bin/check-www.sh >/dev/null 2>&1
+55 23 * * * /home/aumnce/bin/night-shutdown.sh >> /home/aumnce/shutdown.log 2>&1
+@reboot /home/aumnce/bin/backup-www.sh >/dev/null 2>&1
